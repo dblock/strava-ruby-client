@@ -1,3 +1,7 @@
+### 3.3.1 (Next)
+
+* Your contribution here.
+
 ### 3.3.0 (2026/12/09)
 
 * [#127](https://github.com/dblock/strava-ruby-client/pull/127): Retries idempotent and token requests that fail with 502, 503, 504, 597 or a connection error, see `max_retries` and `retry_interval` - [@dblock](https://github.com/dblock).
