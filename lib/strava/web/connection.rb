@@ -66,6 +66,7 @@ module Strava
           ::Faraday::Connection.new(endpoint, options) do |connection|
             connection.request :multipart
             connection.request :url_encoded
+            connection.use Strava::Web::RetryTransientErrors, max_retries: max_retries, interval: retry_interval
             connection.use Strava::Web::RaiseResponseError, filter_credentials: filter_credentials
             connection.response :json
             if logger

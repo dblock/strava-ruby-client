@@ -116,6 +116,8 @@ The following settings are supported.
 | logger             | Optional `Logger` instance that logs HTTP requests.                               |
 | timeout            | Optional open/read timeout in seconds.                                            |
 | open_timeout       | Optional connection open timeout in seconds.                                      |
+| max_retries        | Retries of idempotent requests and token requests after a 502, 503, 504, 597 or a connection error, defaults to `2`. |
+| retry_interval     | Delay in seconds before the first retry, doubled for each further retry, defaults to `0.5`. |
 | log_formatter      | Optional `Faraday::Logging::Formatter` class, e.g. `Strava::Web::LogFormatter`.   |
 | filter_credentials | Filter client secrets, tokens and codes from logs and errors, defaults to `true`. |
 
