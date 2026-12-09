@@ -30,6 +30,8 @@ module Strava
         open_timeout
         filter_credentials
         log_formatter
+        max_retries
+        retry_interval
       ].freeze
 
       attr_accessor(*Config::ATTRIBUTES)
@@ -38,7 +40,8 @@ module Strava
       # Reset configuration to default values.
       #
       # Sets the user agent to the default client identifier and clears
-      # all optional settings (proxy, SSL certificates, timeouts, logger).
+      # all optional settings (proxy, SSL certificates, timeouts, logger), and enables
+      # two retries of transient errors.
       #
       # @return [void]
       #
@@ -52,6 +55,8 @@ module Strava
         self.open_timeout = nil
         self.filter_credentials = true
         self.log_formatter = nil
+        self.max_retries = 2
+        self.retry_interval = 0.5
       end
     end
 
