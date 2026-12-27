@@ -2,7 +2,7 @@
 
 There're no hard rules about when to release strava-ruby-client. Release bug fixes frequently, features not so frequently and breaking API changes rarely.
 
-Releases use [ruby-gem-release](https://github.com/dblock/ruby-gem-release) 0.9.0 through a manually dispatched [Release workflow](.github/workflows/release.yml). Keep the `ruby-gem-release` version in [Gemfile](Gemfile) and the reusable workflow pinned to the same release. The workflow publishes with RubyGems Trusted Publishing, so no RubyGems API key or one-time password is needed. It only runs from `master` in `dblock/strava-ruby-client`. The local `rake release`, `rake release:rubygem_push` and `rake release:source_control_push` tasks are disabled.
+Releases use [ruby-gem-release](https://github.com/dblock/ruby-gem-release) through a manually dispatched [Release workflow](.github/workflows/release.yml). Keep the `ruby-gem-release` version in [Gemfile](Gemfile) and the reusable workflow pinned to the same release; Dependabot updates them together in one pull request. The workflow publishes with RubyGems Trusted Publishing, so no RubyGems API key or one-time password is needed. It only runs from `master` in `dblock/strava-ruby-client`. The local `rake release`, `rake release:rubygem_push` and `rake release:source_control_push` tasks are disabled.
 
 ### One-Time Setup
 
@@ -18,7 +18,7 @@ Verify the setup without releasing.
 gh workflow run release.yml --repo dblock/strava-ruby-client --ref master -f dry-run=true
 ```
 
-See [ruby-gem-release's setup guidance](https://github.com/dblock/ruby-gem-release/blob/v0.9.0/RELEASING.md#one-time-setup) for details.
+See [ruby-gem-release's setup guidance](https://github.com/dblock/ruby-gem-release/blob/master/RELEASING.md#one-time-setup) for details.
 
 ### Prepare
 
@@ -47,4 +47,4 @@ The workflow dates the CHANGELOG section, runs tests and RuboCop, builds and pub
 
 Afterwards, verify the gem on [RubyGems](https://rubygems.org/gems/strava-ruby-client), the tag, the GitHub release, and the next development commit on `master`.
 
-If a release fails partway, inspect what was published before retrying, never move tags, and see [recovery artifacts](https://github.com/dblock/ruby-gem-release/blob/v0.9.0/docs/actions/release.md#recovery-artifacts).
+If a release fails partway, inspect what was published before retrying, never move tags, and see [recovery artifacts](https://github.com/dblock/ruby-gem-release/blob/master/docs/actions/release.md#recovery-artifacts).
